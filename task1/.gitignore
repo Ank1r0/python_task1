@@ -9,3 +9,5 @@ __pycache__/
 pyvenv.cfg
 app.log
 *.xml
+task1/app.log
+app.log

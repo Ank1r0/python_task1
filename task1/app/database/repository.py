@@ -126,7 +126,6 @@ class Repository:
             db_table_name = config["db_name"]
             logger.info(f"Wiping old data from table: {db_table_name}")
 
-            # TRUNCATE is fast and resets the table completely
             cursor.execute(f"TRUNCATE TABLE {db_table_name}")
 
             # 3. Prepare Data Dynamically
