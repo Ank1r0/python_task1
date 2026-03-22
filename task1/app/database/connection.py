@@ -8,16 +8,12 @@ logger = get_logger(__name__)
 class ConnectionManager:
     def __init__(self, conn_str=None):
 
-        self.conn_str = conn_str
-        self.congif = conn_str
-        self.connection = None
-
         if conn_str is None:
             conn_str = os.getenv("DB_CONNECTION_STRING")
             if conn_str is None:
                 raise ValueError("No connection")
 
-        self.congif = conn_str
+        self.conn_str = conn_str
         self.connection = None
         self.connect()
 
@@ -25,7 +21,7 @@ class ConnectionManager:
 
         if not self.connection:
             # You MUST call the function with your config string here
-            self.connection = pyodbc.connect(self.congif)
+            self.connection = pyodbc.connect(self.conn_str)
             self.connection.autocommit = True  # - just for testing purposes.
             print("Connected.")
 
